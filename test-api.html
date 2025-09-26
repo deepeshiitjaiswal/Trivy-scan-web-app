@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message) {
+            const p = document.createElement('p');
+            p.textContent = message;
+            results.appendChild(p);
+        }
+        
+        log('Testing API exposure...');
+        
+        log('Window object exists: ' + !!window);
+        
+        if (window) {
+            log('API object exists: ' + !!window.api);
+            
+            if (window.api) {
+                log('API methods: ' + Object.keys(window.api).join(', '));
+                
+                if (typeof window.api.getLocalImages === 'function') {
+                    log('✅ getLocalImages method is available');
+                } else {
+                    log('❌ getLocalImages method is NOT available');
+                }
+            } else {
+                log('❌ API object is NOT available');
+            }
+        } else {
+            log('❌ Window object is NOT available');
+        }
+        
+        log('Test completed.');
+    </script>
+</body>
+</html>

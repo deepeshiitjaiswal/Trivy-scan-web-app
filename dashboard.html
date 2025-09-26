@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trivy Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Trivy Security Dashboard</h1>
+        <div class="image-info">
+            <h2 id="image-name">nginx:latest</h2>
+            <p id="scan-date">Scanned on: October 10, 2023</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="summary-cards">
+            <div class="card critical">
+                <h3>Critical</h3>
+                <div class="count" id="critical-count">0</div>
+            </div>
+            <div class="card high">
+                <h3>High</h3>
+                <div class="count" id="high-count">2</div>
+            </div>
+            <div class="card medium">
+                <h3>Medium</h3>
+                <div class="count" id="medium-count">5</div>
+            </div>
+            <div class="card low">
+                <h3>Low</h3>
+                <div class="count" id="low-count">12</div>
+            </div>
+            <div class="card unknown">
+                <h3>Unknown</h3>
+                <div class="count" id="unknown-count">3</div>
+            </div>
+        </div>
+        
+        <div class="charts">
+            <div class="chart-container">
+                <h3>Vulnerabilities by Severity</h3>
+                <canvas id="severity-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Vulnerabilities by Package</h3>
+                <canvas id="package-chart"></canvas>
+            </div>
+        </div>
+        
+        <div class="vulnerabilities-table">
+            <h3>All Vulnerabilities</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>Vulnerability ID</th>
+                        <th>Package</th>
+                        <th>Installed Version</th>
+                        <th>Fixed Version</th>
+                    </tr>
+                </thead>
+                <tbody id="vulns-table-body">
+                    <!-- Vulnerabilities will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Include Chart.js -->
+    <script src="node_modules/chart.js/dist/chart.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
